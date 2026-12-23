@@ -1,10 +1,10 @@
 # deSolveDiffEq.jl
 
-[![Join the chat at https://gitter.im/JuliaDiffEq/Lobby](https://badges.gitter.im/JuliaDiffEq/Lobby.svg)](https://gitter.im/JuliaDiffEq/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-[![Build Status](https://github.com/SciML/deSolveDiffEq.jl/workflows/CI/badge.svg)](https://github.com/SciML/deSolveDiffEq.jl/actions?query=workflow%3ACI)
+[![Join the chat at https://julialang.zulipchat.com #sciml-bridged](https://img.shields.io/static/v1?label=Zulip&message=chat&color=9558b2&labelColor=389826)](https://julialang.zulipchat.com/#narrow/stream/279055-sciml-bridged)
+[![Build Status](https://github.com/SciML/deSolveDiffEq.jl/actions/workflows/Tests.yml/badge.svg)](https://github.com/SciML/deSolveDiffEq.jl/actions/workflows/Tests.yml)
 
 deSolveDiffEq.jl is a common interface binding for the
-[R deSolve package](http://desolve.r-forge.r-project.org/index.html) of
+[R deSolve package](https://desolve.r-forge.r-project.org/) of
 ordinary differential equation solvers. It uses the
 [RCall.jl](https://github.com/JuliaInterop/RCall.jl) interop in order to
 send the differential equation over to R and solve it.
@@ -12,14 +12,15 @@ send the differential equation over to R and solve it.
 Note that this package isn't for production use and is mostly just for benchmarking
 and helping new users migrate models over to Julia.
 For more efficient solvers, see the
-[DifferentialEquations.jl documentation](https://github.com/JuliaDiffEq/DifferentialEquations.jl).
+[DifferentialEquations.jl documentation](https://github.com/SciML/DifferentialEquations.jl).
 
 ## Installation
 
 To install deSolveDiffEq.jl, use the following:
 
 ```julia
-Pkg.clone("https://github.com/JuliaDiffEq/deSolveDiffEq.jl")
+using Pkg
+Pkg.add("deSolveDiffEq")
 ```
 
 Note that this requires that deSolve is already installed from R and that
@@ -27,7 +28,7 @@ Note that this requires that deSolve is already installed from R and that
 
 ## Using deSolveDiffEq.jl
 
-deSolveDiffEq.jl is simply a solver on the DiffEq common interface, so for details see the [DifferentialEquations.jl documentation](https://juliadiffeq.github.io/DiffEqDocs.jl/dev/).
+deSolveDiffEq.jl is simply a solver on the DiffEq common interface, so for details see the [DifferentialEquations.jl documentation](https://docs.sciml.ai/DiffEqDocs/stable/).
 The available algorithms are:
 
 ```julia
@@ -70,7 +71,7 @@ sol = solve(prob, deSolveDiffEq.lsoda())
 
 deSolveDiffEq.jl has about a 2x-3x overhead over using deSolve in R directly.
 To see this, we can time the
-[main example from the website](http://desolve.r-forge.r-project.org/index.html)
+[main example from the website](https://desolve.r-forge.r-project.org/)
 
 ```R
 library(deSolve)
