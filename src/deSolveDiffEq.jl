@@ -290,11 +290,6 @@ end
         _saveat_num isa Number
         Array(_tspan[1]:_saveat_num:_tspan[2])
 
-        # Precompile algorithm name extraction (used in solve)
-        for alg in algs
-            string(typeof(alg))[15:(end - 2)]
-        end
-
         # Precompile array operations used in solution construction
         _out = zeros(3, 4)
         @view _out[:, 1]
