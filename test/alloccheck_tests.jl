@@ -1,5 +1,4 @@
 using deSolveDiffEq
-using AllocCheck
 using Test
 
 # Allocation tests for pure Julia helper functions
